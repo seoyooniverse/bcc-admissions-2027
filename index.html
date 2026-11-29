@@ -11,7 +11,7 @@
 <body>
 <header class="site-header"><div class="wrap header-row">
   <a class="brand" href="https://bizhrd.mju.ac.kr/default/"><img src="mju-logo.png" alt="명지대학교 미래융합대학"></a>
-  <nav aria-label="페이지 메뉴"><a href="#majors">학과</a><a href="#consult">상담</a><a href="#admission">전형</a></nav>
+  <nav aria-label="페이지 메뉴"><a href="#consult">상담 예약</a><a href="#majors">학과</a><a href="#admission">전형</a></nav>
 </div></header>
 <main>
   <section class="hero">
@@ -19,8 +19,8 @@
       <div>
         <p class="edition">2027학년도 명지대학교 미래융합대학<br>미디어 앤 아트테크놀로지학과, 웹툰콘텐츠학과 전형 안내</p>
         <h1>2027학년도 대학진학,<br>알고 계신 방법이 <em>전부</em>일까요?</h1>
-        <p class="intro">영상·디자인, 웹툰을 전공하고 싶나요? 명지대 BCC는 실기와 면접을 중심으로 선발합니다. 관심 있는 학과의 수업과 지원 방법을 확인해 보세요.</p>
-        <a class="button primary" href="#consult">입학상담 예약</a>
+        <p class="intro">수능 성적을 반영하지 않는 두 학과의 전형. 지원 방법이 궁금하다면 먼저 상담 시간을 잡아보세요.</p>
+        <a class="button primary" href="#consult">상담 시간 선택하기</a>
       </div>
       <aside class="notice" aria-label="2차 모집 일정">
         <h2>2차 원서접수</h2>
@@ -31,6 +31,49 @@
     </div>
   </section>
   <div class="wrap">
+    <section id="consult" class="consult">
+      <h2>입학상담 예약</h2>
+      <p class="consult-deadline">2027학년도 2차 원서접수 · 12월 9일까지</p>
+      <p class="consult-intro">학과와 날짜를 고르고 연락처를 남겨주세요. 약 30분 동안 지원 전형과 실기·포트폴리오 준비를 상담합니다.</p>
+      <p class="visit-note"><strong>학교 방문 상담을 권장합니다.</strong> 준비한 작업물을 함께 보고, 지원에 필요한 입시 정보와 자료를 안내받을 수 있습니다. 부모님과 함께 오셔도 좋습니다.</p>
+      <p class="preview-note" id="booking-notice">예약 현황을 확인하고 있습니다.</p>
+      <div class="mode-buttons" aria-label="신청 종류">
+        <button type="button" data-mode="booking" aria-pressed="true">날짜·시간 선택</button>
+        <button type="button" data-mode="callback" aria-pressed="false">원하는 시간이 없어요</button>
+      </div>
+      <form id="consult-form">
+        <div class="booking-layout">
+          <div class="schedule-column">
+            <h3>상담 일정</h3>
+            <label>관심 학과<select name="major" data-major required><option value="">선택해 주세요</option><option value="media">미디어앤아트테크놀로지</option><option value="webtoon">웹툰콘텐츠</option></select></label>
+            <div id="booking-fields">
+              <p class="field-help">화 10~12시·16시 이후 / 수 16시 이후 / 목 종일</p>
+              <label>상담 날짜<select id="calendar" name="date" aria-label="상담 날짜"></select></label>
+              <p id="date-status" role="status">상담 날짜를 선택해 주세요.</p>
+              <label>상담 시간<select id="times" name="time" aria-label="상담 시간" disabled><option value="">날짜를 먼저 선택해 주세요</option></select></label>
+              <label>상담 방식<select name="method"><option>명지대학교 방문 상담(권장)</option><option>온라인 혹은 유선 상담</option></select></label>
+              <div class="schedule-help"><strong>원하는 시간이 없나요?</strong><p>주말이나 다른 시간도 요청할 수 있습니다.</p><button type="button" id="request-contact" class="text-button">다른 시간으로 상담 요청 →</button></div>
+            </div>
+            <div id="callback-fields" hidden><p>통화하기 편한 시간과 원하는 상담 방식을 남겨주세요. 담당자가 연락드리겠습니다.</p>
+              <label>연락 가능 시간대<select name="callback-time"><option>오후</option><option>저녁</option><option>별도 협의</option></select></label>
+              <label>희망 상담 방식<select name="callback-method"><option>명지대학교 방문 상담(권장)</option><option>온라인 혹은 유선 상담</option><option>주말 상담 희망</option></select></label>
+            </div>
+          </div>
+          <div class="contact-fields">
+            <h3>연락받을 정보</h3>
+            <label>신청자 이름<input name="name" autocomplete="name" required maxlength="40"></label>
+            <label>휴대전화<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}"></label>
+            <label>신청자 구분<select name="role"><option>학생</option><option>학부모</option></select></label>
+            <details class="optional-question"><summary>미리 물어보고 싶은 내용이 있나요? <span class="optional">선택</span></summary><label>문의 내용<textarea name="question" rows="3" maxlength="500" placeholder="실기, 포트폴리오, 지원 자격 등"></textarea></label></details>
+            <label class="honeypot" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>
+            <div class="privacy-block"><label class="privacy-consent"><input type="checkbox" name="consent" required><span>개인정보 수집·이용 동의 <b>(필수)</b></span></label><details><summary>수집·이용 내용 보기</summary><p>수집 항목: 이름, 휴대전화번호, 신청자 구분, 관심 학과, 상담 신청 내용. 이용 목적: 상담 접수·일정 안내. 보유 기간: 접수일로부터 180일. 동의를 거부할 수 있으나, 거부하면 온라인 상담 신청은 할 수 없습니다.</p></details></div>
+            <div class="selection-summary" id="selection-summary" aria-live="polite">날짜와 시간을 선택하면 여기에서 확인할 수 있습니다.</div>
+            <button class="button primary" type="submit" id="submit-button" disabled>상담 신청하기</button>
+            <p id="form-status" role="status"></p>
+          </div>
+        </div>
+      </form>
+    </section>
     <section id="majors">
       <h2>무엇을 배우고, 어떻게 지원할까요?</h2>
       <div class="major-grid">
@@ -62,48 +105,7 @@
       <p>어떤 작품을 고를지, 순서는 어떻게 잡을지 고민되는 부분을 가져오세요. 준비한 작업물을 보며 제출 구성을 잡고, 파일 규격과 필요한 서류까지 확인해 드립니다.</p>
       <p>주 1회 운영 예정 · 회차별 일시와 장소는 확정 후 안내</p>
     </section>
-    <section id="consult" class="consult">
-      <h2>입학상담 예약</h2>
-      <p>지원 자격과 실기 준비, 포트폴리오에 대해 궁금한 점을 물어보세요.</p>
-      <p><strong>명지대학교 방문 상담을 권장합니다.</strong> 준비한 작업물을 함께 살펴보고, 지원 전형과 실기·포트폴리오 준비에 필요한 주요 입시 정보와 자료를 받아볼 수 있습니다. 상담은 약 30분이며, 부모님과 함께 방문하셔도 좋습니다.</p>
-      <p class="preview-note" id="booking-notice">예약 현황을 확인하고 있습니다.</p>
-      <div class="mode-buttons" aria-label="신청 종류">
-        <button type="button" data-mode="booking" aria-pressed="true">상담 시간 예약</button>
-        <button type="button" data-mode="callback" aria-pressed="false">다른 시간으로 상담 요청</button>
-      </div>
-      <form id="consult-form">
-        <div class="booking-layout">
-          <div>
-            <label>관심 학과<select name="major" data-major required><option value="">선택해 주세요</option><option value="media">미디어앤아트테크놀로지</option><option value="webtoon">웹툰콘텐츠</option></select></label>
-            <div id="booking-fields">
-              <h3 id="month-label"></h3>
-              <p class="field-help">화요일 10~12시·16시 이후 / 수요일 16시 이후 / 목요일 종일 · 날짜를 선택하세요</p>
-              <div class="calendar-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-              <div id="calendar" class="calendar" aria-label="상담 날짜"></div>
-              <p id="date-status" role="status">상담 날짜를 선택해 주세요.</p>
-              <div id="times" class="times" aria-label="상담 시간"></div>
-              <label>상담 방식<select name="method"><option>명지대학교 방문 상담(권장)</option><option>온라인 혹은 유선 상담</option></select></label>
-              <div class="schedule-help"><strong>원하는 날짜나 시간이 없나요?</strong><p>다른 시간에 상담을 받고 싶다면 아래 <b>다른 시간으로 상담 요청</b>을 눌러주세요. 주말이나 온라인 상담도 요청할 수 있으며, 담당자가 가능한 일정을 확인해 연락드립니다.</p><button type="button" id="request-contact" class="text-button">다른 시간으로 상담 요청 →</button></div>
-            </div>
-            <div id="callback-fields" hidden><p>통화하기 편한 시간과 원하는 상담 방식을 남겨주세요. 담당자가 연락드리겠습니다.</p>
-              <label>연락 가능 시간대<select name="callback-time"><option>오후</option><option>저녁</option><option>별도 협의</option></select></label>
-              <label>희망 상담 방식<select name="callback-method"><option>명지대학교 방문 상담(권장)</option><option>온라인 혹은 유선 상담</option><option>주말 상담 희망</option></select></label>
-            </div>
-          </div>
-          <div class="contact-fields">
-            <label>신청자 이름<input name="name" autocomplete="name" required maxlength="40"></label>
-            <label>휴대전화<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}"></label>
-            <label>신청자 구분<select name="role"><option>학생</option><option>학부모</option></select></label>
-            <label>궁금한 내용 <span class="optional">(선택)</span><textarea name="question" rows="3" maxlength="500" placeholder="실기 준비, 포트폴리오 제출 등"></textarea></label>
-            <label class="honeypot" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>
-            <label class="privacy-consent"><input type="checkbox" name="consent" required><span>개인정보 수집·이용에 동의합니다. 수집 항목: 이름, 휴대전화번호, 신청자 구분, 관심 학과, 상담 신청 내용. 이용 목적: 상담 접수·일정 안내. 보유 기간: 접수일로부터 180일. 동의를 거부할 수 있으나, 거부하면 온라인 상담 신청은 할 수 없습니다.</span></label>
-            <div class="selection-summary" id="selection-summary" aria-live="polite">날짜와 시간을 선택하면 여기에서 확인할 수 있습니다.</div>
-            <button class="button primary" type="submit" id="submit-button" disabled>상담 신청하기</button>
-            <p id="form-status" role="status"></p>
-          </div>
-        </div>
-      </form>
-    </section>
+
   </div>
 </main>
 <footer><div class="wrap">명지대학교 미래융합대학 <a href="https://bizhrd.mju.ac.kr/default/">학교 홈페이지 ↗</a></div></footer>
