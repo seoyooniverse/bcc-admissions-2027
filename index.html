@@ -27,6 +27,7 @@
       <h2>입학상담 예약</h2>
       <p class="consult-deadline">2027학년도 2차 원서접수 · 12월 9일까지 <a href="https://mirae.mju.ac.kr/application/">공식 원서접수 ↗</a></p>
       <p class="consult-intro">학과와 시간을 고르고 연락처를 남겨주세요. 상담은 약 30분입니다.</p>
+      <p class="visit-note"><strong>학교 방문 상담을 권장합니다.</strong> 준비한 작업물을 함께 보고, 지원 전형과 실기·포트폴리오에 필요한 입시 정보와 자료를 안내받을 수 있습니다. 부모님과 함께 오셔도 좋습니다.</p>
       <div class="mode-buttons" aria-label="신청 종류">
         <button type="button" data-mode="booking" aria-pressed="true">날짜·시간 선택</button>
         <button type="button" data-mode="callback" aria-pressed="false">원하는 시간이 없어요</button>
@@ -38,7 +39,9 @@
             <label>관심 학과<select name="major" data-major required><option value="">선택해 주세요</option><option value="media">미디어앤아트테크놀로지</option><option value="webtoon">웹툰콘텐츠</option></select></label>
             <div id="booking-fields">
               <p class="field-help">화 10~12시·16시 이후 / 수 16시 이후 / 목 종일</p>
-              <label>상담 날짜<select id="calendar" name="date" aria-label="상담 날짜"></select></label>
+              <div class="month-controls"><h4 id="month-label">2026년 12월</h4></div>
+              <div class="calendar-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+              <div id="calendar" class="calendar" role="group" aria-label="상담 날짜"></div>
               <p id="date-status" role="status">상담 날짜를 선택해 주세요.</p>
               <label>상담 시간<select id="times" name="time" aria-label="상담 시간" disabled><option value="">날짜를 먼저 선택해 주세요</option></select></label>
               <p class="preview-note" id="booking-notice">예약 현황을 확인하고 있습니다.</p>
@@ -64,7 +67,6 @@
           </div>
         </div>
       </form>
-      <p class="visit-note"><strong>학교 방문 상담을 권장합니다.</strong> 준비한 작업물을 함께 보고, 지원 전형과 실기·포트폴리오에 필요한 입시 정보와 자료를 안내받을 수 있습니다. 부모님과 함께 오셔도 좋습니다.</p>
     </section>
     <section id="majors">
       <h2>무엇을 배우고, 어떻게 지원할까요?</h2>

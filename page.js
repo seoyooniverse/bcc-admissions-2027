@@ -96,28 +96,32 @@ function renderTimes() {
 function renderCalendar() {
   const calendar = document.getElementById('calendar');
   calendar.replaceChildren();
-  calendar.add(new Option('날짜를 선택해 주세요', ''));
   const todayKst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  const weekdays = '일월화수목금토';
+  const start = new Date(2026, month, 1).getDay();
+  for (let i = 0; i < start; i++) calendar.append(document.createElement('span'));
   const days = new Date(2026, month + 1, 0).getDate();
   for (let day = 1; day <= days; day++) {
     const weekday = new Date(2026, month, day).getDay();
     const date = '2026-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-    if (!consultationHours[weekday] || date < todayKst) continue;
-    calendar.add(new Option(`12월 ${day}일(${weekdays[weekday]})`, date));
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = day;
+    button.setAttribute('aria-label', `${month + 1}월 ${day}일`);
+    button.setAttribute('aria-pressed', String(date === selectedDate));
+    button.disabled = !consultationHours[weekday] || date < todayKst;
+    button.addEventListener('click', () => {
+      selectedDate = date;
+      selectedTime = '';
+      renderCalendar();
+      renderTimes();
+      document.getElementById('date-status').textContent = date > '2026-12-09'
+        ? '다음 모집 차수 준비 상담 · 시간을 선택해 주세요.'
+        : '시간을 선택해 주세요.';
+      updateSummary();
+    });
+    calendar.append(button);
   }
-  calendar.value = selectedDate;
 }
-
-document.getElementById('calendar').addEventListener('change', event => {
-  selectedDate = event.target.value;
-  selectedTime = '';
-  renderTimes();
-  document.getElementById('date-status').textContent = !selectedDate ? '상담 날짜를 선택해 주세요.'
-    : selectedDate > '2026-12-09' ? '다음 모집 차수 준비 상담 · 시간을 선택해 주세요.'
-      : '시간을 선택해 주세요.';
-  updateSummary();
-});
 times.addEventListener('change', event => { selectedTime = event.target.value; updateSummary(); });
 
 for (const button of document.querySelectorAll('[data-mode]')) {
