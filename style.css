@@ -177,9 +177,9 @@ main > .wrap > .consult { padding-block: 28px 58px; border-bottom: 1px solid var
 .consult-deadline { margin: 0 0 10px; color: var(--teal); font-weight: 700; font-size: .93rem; }
 .consult-deadline a { margin-left: 12px; font-weight: 500; }
 .consult-intro { margin: 0 0 10px; color: var(--muted); }
-.visit-note { max-width: 850px; margin: 0; font-size: .94rem; color: var(--muted); }
+.visit-note { max-width: 850px; margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: .94rem; color: var(--muted); }
 .visit-note strong { color: var(--navy); }
-.mode-buttons { margin: 22px 0 28px; }
+.mode-buttons { margin: 14px 0 20px; }
 .mode-buttons button { font-weight: 650; }
 .booking-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 70px); }
 .booking-layout h3 { font-size: 1.13rem; color: var(--navy); margin: 0 0 16px; }
