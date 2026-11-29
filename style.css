@@ -168,13 +168,14 @@ h2 { font-weight: 750; letter-spacing: -.025em; }
 .admission-intro p { color: var(--muted); line-height: 1.8; word-break: keep-all; }
 
 /* Consultation is the first decision on the page. */
-.hero-grid { padding-block: 40px; align-items: center; }
-.hero h1 { max-width: 780px; font-size: clamp(2.4rem, 5vw, 4rem); }
-.hero .intro { margin-bottom: 0; }
+.hero-grid { padding-block: 30px; display: block; }
+.hero h1 { max-width: 950px; font-size: clamp(2.2rem, 4.3vw, 3.7rem); }
+.hero .edition { margin-bottom: 8px; }
 .hero .button { display: none; }
-main > .wrap > .consult { padding-block: 38px 58px; border-bottom: 1px solid var(--line); }
+main > .wrap > .consult { padding-block: 28px 58px; border-bottom: 1px solid var(--line); }
 .consult > h2 { margin-bottom: 8px; }
 .consult-deadline { margin: 0 0 10px; color: var(--teal); font-weight: 700; font-size: .93rem; }
+.consult-deadline a { margin-left: 12px; font-weight: 500; }
 .consult-intro { margin: 0 0 10px; color: var(--muted); }
 .visit-note { max-width: 850px; margin: 0; font-size: .94rem; color: var(--muted); }
 .visit-note strong { color: var(--navy); }
@@ -197,10 +198,9 @@ main > .wrap > .consult { padding-block: 38px 58px; border-bottom: 1px solid var
 .privacy-block p { margin: 0 0 8px; font-size: .82rem; color: var(--muted); }
 .selection-summary { margin: 14px 0; font-size: .94rem; }
 @media(max-width:640px) {
-  .hero-grid { padding-block: 28px; gap: 20px; }
-  .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
-  .hero .intro { margin-top: 10px; }
-  .notice { display: none; }
+  .hero-grid { padding-block: 22px; }
+  .hero h1 { font-size: clamp(1.95rem, 7.5vw, 2.6rem); }
+  .consult-deadline a { display: inline-block; margin-left: 0; }
   main > .wrap > .consult { padding-block: 28px 40px; }
   .booking-layout { grid-template-columns: 1fr; gap: 28px; }
   .contact-fields { border-top: 1px solid var(--line); padding-top: 20px; }
