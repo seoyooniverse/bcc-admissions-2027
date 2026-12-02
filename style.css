@@ -172,6 +172,11 @@ h2 { font-weight: 750; letter-spacing: -.025em; }
 .hero h1 { max-width: 950px; font-size: clamp(2.2rem, 4.3vw, 3.7rem); }
 .hero .edition { margin-bottom: 8px; }
 .hero .button { display: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hero-actions .button { display: inline-flex; min-width: 190px; border: 1px solid var(--navy); font: inherit; font-weight: 700; }
+.hero-actions .kakao-action { color: var(--navy); background: #fff; }
+.hero-actions .kakao-action:disabled { color: #6b7684; background: #e8edf0; border-color: #d7e0e7; cursor: not-allowed; }
+.hero-actions .visit-action { color: #fff; background: var(--navy); }
 main > .wrap > .consult { padding-block: 28px 58px; border-bottom: 1px solid var(--line); }
 .consult > h2 { margin-bottom: 8px; }
 .consult-deadline { margin: 0 0 10px; color: var(--teal); font-weight: 700; font-size: .93rem; }
@@ -201,6 +206,8 @@ main > .wrap > .consult { padding-block: 28px 58px; border-bottom: 1px solid var
 @media(max-width:640px) {
   .hero-grid { padding-block: 22px; }
   .hero h1 { font-size: clamp(1.95rem, 7.5vw, 2.6rem); }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-actions .button { min-width: 0; padding-inline: 8px; font-size: .88rem; }
   .consult-deadline a { display: inline-block; margin-left: 0; }
   main > .wrap > .consult { padding-block: 28px 40px; }
   .booking-layout { grid-template-columns: 1fr; gap: 28px; }
