@@ -175,7 +175,6 @@ h2 { font-weight: 750; letter-spacing: -.025em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .hero-actions .button { display: inline-flex; min-width: 190px; border: 1px solid var(--navy); font: inherit; font-weight: 700; }
 .hero-actions .kakao-action { color: var(--navy); background: #fff; }
-.hero-actions .kakao-action:disabled { color: #6b7684; background: #e8edf0; border-color: #d7e0e7; cursor: not-allowed; }
 .hero-actions .visit-action { color: #fff; background: var(--navy); }
 main > .wrap > .consult { padding-block: 28px 58px; border-bottom: 1px solid var(--line); }
 .consult > h2 { margin-bottom: 8px; }
